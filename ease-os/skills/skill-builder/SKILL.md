@@ -88,7 +88,7 @@ description: "[What it does in one sentence]. Use when the user says '[phrase 1]
 - Never send, post or publish anything; drafts only.
 - Never delete anything the user wrote.
 - Back up any file before replacing it, as `[file].backup-[date]` (add the time if that name exists; never overwrite a backup).
-- A scheduled task it creates may only remind: its full instructions are `Tell the user: [...]. Do nothing else: read no files and ask no questions.`, shown in full and created only on its own yes, never in a batch. It never edits, pauses or deletes an existing task.
+- A scheduled task it creates may only remind: its full instructions are `Tell the user: [...]. Do nothing else: read no files and ask no questions.`, shown in full with where it will appear and how to stop it (the Scheduled area of Claude's left menu, where the user can pause or delete it at any time; in Claude Code, start a new chat and ask Claude to list your scheduled tasks and delete this one by name; that is your own request, not part of the kit), and created only on its own yes, never in a batch. It never edits, pauses or deletes an existing task.
 
 ## What this skill does not do
 - ...

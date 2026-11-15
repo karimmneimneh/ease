@@ -76,7 +76,7 @@ Extract:
 - Items in the "Recommended fix sequence" that were never executed - these become candidates for THIS audit
 - Structural weaknesses surfaced previously - note any that recur
 - The `SESSION-START-COST:` line, if present
-- Fixes the user declined, from section 7 of that report: a finding they chose to keep is reported as "known, kept on [date]", not raised again as new
+- Fixes the user declined, from section 7 of that report: a finding they chose to keep is reported as "known, kept on [date]", not raised again as new. A finding on that report's `Not answered` list was never decided: raise it again as open, at its own severity, never as "known, kept"
 
 If no prior audit exists, this is the first run. Note that fact and proceed.
 
@@ -328,15 +328,15 @@ The report is the deliverable. Even if no fixes are approved, it stands alone.
 
 Skip if output-mode is report-only.
 
-Use AskUserQuestion (if it is not available, ask the same questions in plain text, one at a time, and wait for each answer). Batch the high-severity decisions into one call with up to 4 questions. Always provide a Recommended option. Phrase each option as a concrete action with consequences spelled out.
+Use AskUserQuestion (if it is not available, ask the same questions in plain text, one at a time, and wait for each answer). Batch the high-severity decisions into one call with up to 4 questions. Always provide a Recommended option. A Recommended option is a suggestion, never an answer: a blank or dismissed answer is a no, so leave that item as it is and list it in the report's `Not answered` list (Step 12). Phrase each option as a concrete action with consequences spelled out.
 
-For M-severity findings, **show the full list first**, one line per fix naming the file and exactly what changes, then ask a single "apply these?" question with three options: do all as shown, approve individually, skip. **The list is not optional and never collapses into a count.** "Do all" is a yes on items the user has read, which is what the Safety section above requires; a yes on a hidden batch is not, and this skill never asks for one. Never put a change to a CLAUDE.md, a memory.md or a file in `about-me/` in the "do all" batch, and never a delete, a move, a changelog trim (which moves text into `_archive/`) or a new scheduled task: those are always shown in full (a task with its full instructions) and approved on their own.
+For M-severity findings, **show the full list first**, one line per fix naming the file and exactly what changes, then ask a single "apply these?" question with three options: do all as shown, approve individually, skip all (a deliberate choice: every item goes on the `Declined fixes` list). **The list is not optional and never collapses into a count.** "Do all" is a yes on items the user has read, which is what the Safety section above requires; a yes on a hidden batch is not, and this skill never asks for one. Never put a change to a CLAUDE.md, a memory.md or a file in `about-me/` in the "do all" batch, and never a delete, a move, a changelog trim (which moves text into `_archive/`) or a new scheduled task: those are always shown in full (a task with its full instructions) and approved on their own.
 
-If no reminder to run this audit is already set and a scheduled-tasks tool is available, offer one as its own question: show its name, its schedule and its full instructions (Step 11), and the registry row if `about-me/custom-workflows.md` exists. Never fold it into another question.
+If no reminder to run this audit is already set and a scheduled-tasks tool is available, offer one as its own question: show its name, its schedule, its full instructions (Step 11), where it will appear and how to stop it (the Scheduled area of Claude's left menu, where they can pause or delete it at any time; in Claude Code, start a new chat and ask Claude to list your scheduled tasks and delete this one by name; that is your own request, not part of the kit) and the registry row if `about-me/custom-workflows.md` exists. Never fold it into another question.
 
 ### Step 11: Execute approved fixes
 
-For each approved fix, do the file operation directly. Rules:
+For each approved fix, do the file operation directly. Approved means an explicit yes in Step 10; a blank or dismissed answer never counts as one. Rules:
 - Archive (move to `_archive/`) where the file has any historical value. **Keep its folder path under `_archive/`** (`projects/x/INSTALL.md` goes to `_archive/projects/x/INSTALL.md`), so two files with the same name never meet. If that path is already taken, add the date to the new name (`INSTALL.2026-09-30.md`); never overwrite anything in `_archive/`. Then append one line to `_archive/archive-log.md` (create it with a heading if absent): `date | original path | archived path | reason`. Show that log line as part of the move's approval item, so the user approves the move and its record together. The log is what makes every move reversible
 - Delete only items on the ALWAYS SAFE list that the user explicitly approved in Step 10 of this session; the ALWAYS SAFE classification only ever permits proposing, never deleting on its own
 - Edit any file in place surgically, never wholesale. **Before replacing text in ANY existing file - a CLAUDE.md, a memory.md, an about-me file, a resource file, a template, anything - copy the original to `[file].backup-[today's date]` (if a backup of that name already exists, add the time, `[file].backup-[date]-[HHMM]`; never overwrite an existing backup) and never remove that backup.** The kit promises a dated backup of anything it replaces, so the rule follows the act, not the filename: a changelog trim and a stale-date fix are replacements exactly as much as a constitution edit is
@@ -348,13 +348,13 @@ For each approved fix, do the file operation directly. Rules:
 
 Re-measure before summarising: a summary written first becomes the thing the numbers are fitted to.
 
-If no fixes were applied (report-only, or everything skipped), say "no fixes applied, nothing to re-measure" in one line. If the user declined any fix, add the `Declined fixes` list described below to section 7 first, then go to the close.
+If no fixes were applied (report-only, or everything skipped), say "no fixes applied, nothing to re-measure" in one line. If the user declined any fix, or left any item unanswered, add the `Declined fixes` list and the `Not answered` list described below to section 7 first, then go to the close.
 
 Otherwise re-run the Step 2 inventory, unchanged so the two readings compare, and show a three-column table: metric, before (Step 2), after. At minimum: file count, total size and the size of every file a fix touched.
 
 Then compare against the estimated savings in the report (Step 9, section 7): estimated, actual and the gap. Name what explains the gap rather than averaging it away: fixes the user declined, fixes approved but not yet done and any fix that recovered much less than predicted. That last one is evidence about the estimate itself. State two honest limits. Disk size is not session cost: a smaller file that nothing loads saves nothing per session, while a smaller session-start file saves every time, so split the saving that way. And some fixes only show on the next run: list them as "deferred to next run" rather than claiming or discounting them.
 
-Fill in section 2 of the report with the fixes actually applied, and append this reconciliation to section 7, ending with a `Declined fixes` list (one line each: the finding and "kept on [today's date]"), so the next audit's Step 0 reads the outcome and not only the forecast. The report is this skill's own new file, so adding to it in the same run needs no backup.
+Fill in section 2 of the report with the fixes actually applied, and append this reconciliation to section 7, ending with a `Declined fixes` list (one line each: the finding and "kept on [today's date]") and a separate `Not answered` list (one line each: the finding and "not answered on [today's date]") for every item left blank or dismissed in Step 10, so the next audit's Step 0 reads the outcome and not only the forecast. The report is this skill's own new file, so adding to it in the same run needs no backup.
 
 Summarise what was done in one line per fix. Provide clickable links to the report and any other deliverables. If the audit surfaced a new check that should be added next time, note it in the report under a "Skill improvement suggestions" heading. Do not edit this or any SKILL.md; installed plugin skills are read-only.
 
@@ -366,7 +366,7 @@ This mode stands on its own: it skips Steps 0 to 12 and needs no audit first. It
     For a backup: list the `[file].backup-*` copies beside the file, newest first, and ask which one if there is more than one. For a skill draft built with skill-builder (a file inside `outputs/skills/[name]/`, or its `.zip`), also look in `outputs/skills/backups/[name]/`. For an archived file: find its line in `_archive/archive-log.md` to get the original path; if there is no log line, ask the user where it should go.
 2. **Show the change.** Say exactly what will happen: which copy comes back, to which path and what is currently at that path (if anything).
 3. **Protect the current version.** If a file already sits at the destination, back it up first under the same backup rule as Step 11 (`[file].backup-[date]`, with the time added if that name exists); for a file inside `outputs/skills/[name]/` or its `.zip`, the backup goes to `outputs/skills/backups/[name]/` instead, so it never ends up in the next upload zip. Restoring never destroys the version it replaces.
-4. **Act only on a yes**, then confirm in one line. For an archived file, append `date | [archived path] | [original path] | restored` to `archive-log.md`. A backup stays where it is. An archived file is moved back to its original path and the log records it. Nothing is deleted.
+4. **Act only on a yes**, then confirm in one line. A Recommended option is a suggestion, never an answer: a blank or dismissed answer is a no, and the item stays as it is. For an archived file, append `date | [archived path] | [original path] | restored` to `archive-log.md`. A backup stays where it is. An archived file is moved back to its original path and the log records it. Nothing is deleted.
 
 ---
 

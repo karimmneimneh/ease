@@ -49,7 +49,7 @@ Present one clear table:
 
 If every component is already "Keep yours" (for example on a re-run), say so in one line, skip the table and go straight to the offer in Step 5.
 
-Recommendation is one of: Keep yours, Add (missing), Enhance (add a missing section). For every Add and Enhance, show the exact content you would create or the exact section you would append, so the user sees it before approving. Then ask the user which to apply (AskUserQuestion with the proposed items, or a short numbered list they pick from). Each item that touches `CLAUDE.md` gets its own yes, never a pick in a batch. Apply only what they approve.
+Recommendation is one of: Keep yours, Add (missing), Enhance (add a missing section). A recommendation is never an answer: a blank, skipped or dismissed answer on any row is a no, and nothing is written for it. For every Add and Enhance, show the exact content you would create or the exact section you would append, so the user sees it before approving. Then ask the user which to apply (AskUserQuestion with the proposed items, or a short numbered list they pick from). Each item that touches `CLAUDE.md` gets its own yes, never a pick in a batch. Apply only what they approve.
 
 If any item is a true replacement of existing content (rare, only when the user explicitly wants the kit's version instead), show a full before/after, get a separate explicit yes and back up the original to `[file].backup-[today's date]` (if a backup of that name already exists, add the time, `[file].backup-[date]-[HHMM]`; never overwrite an existing backup) before changing it.
 
@@ -70,7 +70,7 @@ Present all of this as suggestions only, never actions. For a full review of the
 
 ## Step 5 - Report, then offer to make it theirs
 
-Show three lists: **Added** (new files/folders), **Enhanced** (sections added, with approval), **Kept untouched** (everything preserved). Confirm in one line that nothing was deleted, reset or overwritten.
+Show four lists: **Added** (new files/folders), **Enhanced** (sections added, with approval), **Kept untouched** (every Keep yours row) and **Not added** (a no, or no answer; say "optimise my workspace" again any time to see them). Confirm in one line that nothing was deleted, reset or overwritten.
 
 Then, if `about-me/about-me.md`, `about-me/how-claude-works-with-me.md` or `about-me/writing-rules.md` is still blank or template-only (the Background or Goals section of `about-me.md`, or Your choices in `how-claude-works-with-me.md`, still holds its placeholder line, one containing `_(`), and those files now exist, offer to make the workspace theirs now with the personalise skill ("make it mine"): a short interview, one question at a time and every question skippable, that fills those files in the user's own words, shows each file before saving and ends with a block to paste into the user's Instructions for Claude so the essentials apply in every chat. Ask first; skipping is fine. If they say yes, hand over to the personalise skill. If that skill is not available in this session, say so in one line and point them to the three files to fill by hand whenever they like. If they skip, tell them they can say "make it mine" any time.
 

@@ -13,7 +13,7 @@ Keep this specific to the workspace and the kit, so it does not fire on unrelate
 
 ## Step 1: Explain what the kit is for
 
-Open with the version in one line, "You are on EASE OS 13.1.0", so any help request starts from the right version. Then one or two plain lines. The kit runs the workspace itself: it keeps things tidy, manages memory across sessions, sets up projects, sorts captured thoughts, fits itself to the user's goals and preferences and keeps learning them over time. It is the operating layer for a Claude workspace, not a set of one-off content tools. The name carries the four habits it keeps: Everything has a home, Ask before acting, Save before you replace, End each session with a debrief ("audit this session").
+Open with the version in one line, "You are on EASE OS 13.2.0", so any help request starts from the right version. Then one or two plain lines. The kit runs the workspace itself: it keeps things tidy, manages memory across sessions, sets up projects, sorts captured thoughts, fits itself to the user's goals and preferences and keeps learning them over time. It is the operating layer for a Claude workspace, not a set of one-off content tools. The name carries the four habits it keeps: Everything has a home, Ask before acting, Save before you replace, End each session with a debrief ("audit this session").
 
 Then set expectations in one more line: it does not do the user's work for them (it will not write their emails or build their slides; "sharpen this" only raises the bar on a piece of work they ask it to), and nothing flashy happens on day one; it runs quietly in the background and pays off more the more real work they do in Claude.
 
@@ -62,7 +62,7 @@ Mention three habits for later: "weekly review" once a week to check the work ag
 
 ## Step 4: State the safety promise
 
-Close with the promise in one or two lines: nothing is deleted, sent or published without the user's explicit OK. Skills that write to the workspace propose first; they never overwrite or delete anything without showing the user and getting a yes, they back up anything they replace and the only things ever deleted are system clutter (`.DS_Store` files and empty folders); anything else is archived, never deleted (the audit uses `_archive/`, and each other skill names its own archive). When in doubt, the kit shows the user and asks.
+Close with the promise in one or two lines: nothing is deleted, sent or published without the user's explicit OK. Skills that write to the workspace propose first; they never overwrite or delete anything without showing the user and getting a yes, they back up anything they replace and the only things ever deleted are system clutter (`.DS_Store` files and empty folders) and a kit default line the user chooses to remove, backed up first; anything else is archived, never deleted (the audit uses `_archive/`, and each other skill names its own archive). When in doubt, the kit shows the user and asks.
 
 ---
 

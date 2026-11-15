@@ -48,11 +48,11 @@ Then bring it one real piece of work (a plan, a draft, some research) and say **
 
 ## What it never touches
 
-Every file it writes stays inside your working folder; the only other thing it can create is a reminder task you have seen and approved, and that task can only remind you. Claude's settings, including Instructions for Claude, are yours to edit: the kit drafts the text and gives you the steps, and never claims it is done. The kit never sends an email, never posts anything, never installs anything, never changes a scheduled task and never changes files outside your workspace, including Claude's own built-in memory. Nothing you already have changes without showing you first and getting your yes.
+Every file it writes stays inside your working folder; the only other thing it can create is a reminder task you have seen and approved, and that task can only remind you. You can pause or delete a reminder at any time in the Scheduled area of Claude's left menu (in Claude Code, start a new chat and ask Claude to list your scheduled tasks and delete the reminder by name; that is your own request, not part of the kit). Claude's settings, including Instructions for Claude, are yours to edit: the kit drafts the text and gives you the steps, and never claims it is done. The kit never sends an email, never posts anything, never installs anything, never changes a scheduled task and never changes files outside your workspace, including Claude's own built-in memory. Nothing you already have changes without showing you first and getting your yes.
 
 - **Reports.** The workspace audit saves its report as a new, dated file each time without asking, because a report never changes anything you already have.
 - **Replacing.** Anything the kit ever replaces is copied to a dated backup first (`[file].backup-[date]`, with the time added if a backup from the same day already exists), so you can always restore the original. Backup files are safe to keep; delete them yourself only when you are sure.
-- **Removing.** Nothing you wrote is ever deleted. The audit only ever deletes system clutter (`.DS_Store` files and empty folders), and even then only on your yes; anything else it clears is moved to `_archive/`. inbox-triage copies your item into its archive word for word before taking it out of your inbox.
+- **Removing.** Nothing you wrote is ever deleted. The audit only ever deletes system clutter (`.DS_Store` files and empty folders), and even then only on your yes; "make it mine" removes a kit default line only when you pick delete, backed up first; anything else the audit clears is moved to `_archive/`. inbox-triage copies your item into its archive word for word before taking it out of your inbox.
 - **Undo.** Say "restore [file] from its backup" or "move [file] back from the archive". The audit skill finds the right copy, shows you what will change, backs up the current version first and acts only on your yes. Every move to `_archive/` is logged in `_archive/archive-log.md`, so it always knows where a file came from.
 
 ## Privacy
@@ -61,7 +61,7 @@ EASE OS has no server and collects nothing. Its skills run inside Claude and wri
 
 ## Upgrading or removing
 
-If you installed from a zip, upgrade by removing the old version first (Customize > Plugins > Uninstall), then uploading the new zip. After any upgrade, say "optimise my workspace": it offers only the files and lines the new version adds, each on your yes, and then "make it mine" fills anything new with you. To remove EASE OS for good, uninstall it the same way. Either way your folder and your files stay exactly as they are.
+If you installed from a zip or under an earlier name, remove that copy first (Customize > Plugins > Uninstall), then add EASE OS from Claude's plugin directory (Customize > Add plugin). After any upgrade, say "optimise my workspace": it offers only the files and lines the new version adds, each on your yes, and then "make it mine" fills anything new with you. To remove EASE OS for good, uninstall it the same way. Either way your folder and your files stay exactly as they are.
 
 ## The one idea that makes it work
 

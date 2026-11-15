@@ -159,6 +159,7 @@ If the user names a day to pick it up and a scheduled-tasks tool is available, o
 - its name ("Resume [thread] reminder");
 - its date and time (if they named only a day, ask what time suits them);
 - its full instructions, which are only: `Tell the user: time to pick up [thread]. Start a new chat in your EASE OS folder and say "resume [thread]". Do nothing else: read no files and ask no questions.`;
+- where it will appear and how to stop it: in the Scheduled area of Claude's left menu, where they can pause or delete it at any time (in Claude Code, start a new chat and ask Claude to list your scheduled tasks and delete this one by name; that is your own request, not part of the kit);
 - if `about-me/custom-workflows.md` exists, the row it would add to its `Scheduled tasks` table. If that file does not exist, say the task will not be recorded in a registry.
 
 Create the task and the row only on a yes. With no date, or no scheduled-tasks tool, the index row keeps the thread visible; suggest a calendar reminder if they want one.

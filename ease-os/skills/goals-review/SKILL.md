@@ -55,7 +55,7 @@ Then add two lines under the table:
 
 ## Step 3 - Ask the decisions
 
-Pick at most three, the ones with the biggest effect: a stalled goal, a busy project that serves no goal, an inbox that keeps growing. Ask each as its own multiple-choice question (AskUserQuestion where available), one at a time, with Claude's recommended option first and a one-line reason:
+Pick at most three, the ones with the biggest effect: a stalled goal, a busy project that serves no goal, an inbox that keeps growing. Ask each as its own multiple-choice question (AskUserQuestion where available), one at a time, with Claude's recommended option first and a one-line reason. A Recommended option is a suggestion, never an answer: a blank, skipped or dismissed answer is a no, and nothing about that goal or project changes. The options:
 
 - Keep going as planned
 - Change the approach (say how, in one line)
@@ -70,8 +70,8 @@ If nothing needs a decision, say so in one line. That is a good week, not an emp
 
 Propose, all shown together before anything is written:
 
-1. **One dated line per decision**, in the file it belongs to: a decision about a goal under Decisions and context in `about-me/memory.md`; a decision about one project in that project's `memory.md`. Before proposing a line for a `memory.md`, apply the kit's one test for "full": if the file's line count plus the lines waiting for it would reach or pass its ceiling (the `## Memory ceilings` section of root `CLAUDE.md`, or 50, 150 and 200 lines by default), do not propose writing there; keep the line in a copy block and suggest "tidy my memory for [file]" first.
-2. **One entry in `outputs/reviews/goals-review-log.md`** recording the run: the date, each goal with its status and the decisions made. Create the file with a heading on the same yes if it does not exist. The run log lives here, not in a memory file, so weekly reviews never fill the files read at session start.
+1. **One dated line per answered decision**, in the file it belongs to: a decision about a goal under Decisions and context in `about-me/memory.md`; a decision about one project in that project's `memory.md`. Before proposing a line for a `memory.md`, apply the kit's one test for "full": if the file's line count plus the lines waiting for it would reach or pass its ceiling (the `## Memory ceilings` section of root `CLAUDE.md`, or 50, 150 and 200 lines by default), do not propose writing there; keep the line in a copy block and suggest "tidy my memory for [file]" first.
+2. **One entry in `outputs/reviews/goals-review-log.md`** recording the run: the date, each goal with its status and the decisions made, with any decision left unanswered logged as "not answered", never as one of the options. Create the file with a heading on the same yes if it does not exist. The run log lives here, not in a memory file, so weekly reviews never fill the files read at session start.
 
 Save on a yes, appending new dated lines and never changing an existing one. If a decision changes a goal itself (dropping it, or a new one), offer "make it mine" to update the Goals section rather than editing it here.
 
@@ -86,6 +86,7 @@ Offer a weekly reminder only if all of these hold: a scheduled-tasks tool is ava
 - the task's name ("Weekly review reminder");
 - its schedule (ask which day and time suits them);
 - its full instructions, which are only: `Tell the user: time for your weekly review, say "weekly review". Do nothing else: read no files and ask no questions.`;
+- where it will appear and how to stop it: in the Scheduled area of Claude's left menu, where they can pause or delete it at any time (in Claude Code, start a new chat and ask Claude to list your scheduled tasks and delete this one by name; that is your own request, not part of the kit);
 - if `about-me/custom-workflows.md` exists, the row it would add to its `Scheduled tasks` table. If that file does not exist, say the task will not be recorded in a registry;
 - the line it adds to `outputs/reviews/goals-review-log.md`: "reminder created [date]".
 

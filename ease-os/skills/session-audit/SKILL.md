@@ -60,6 +60,7 @@ Do not close while any item has no outcome, including items that Step 0b, Step 1
 
 - its name ("[item] reminder") and its date and time (if they named only a day, ask what time suits them);
 - its full instructions, which are only: `Tell the user: [item, in one line]. Do nothing else: read no files and ask no questions.`;
+- where it will appear and how to stop it: in the Scheduled area of Claude's left menu, where they can pause or delete it at any time (in Claude Code, start a new chat and ask Claude to list your scheduled tasks and delete this one by name; that is your own request, not part of the kit);
 - if `about-me/custom-workflows.md` exists, the row it would add to its `Scheduled tasks` table. If that file does not exist, say the task will not be recorded in a registry.
 
 If no scheduled-tasks tool is available in this chat, say plainly that nothing will remind them on that date and suggest a calendar entry. Then offer to note it as a dated line under `## Open items` in the project's `memory.md`, or in `about-me/memory.md` when the session had no project (adding the heading on the same yes if it is missing), proposed through Steps 2 to 5. An item waiting on someone else is never closed without a date to look again. Never say nothing is left for the user while a next-session prompt names a step for them.
