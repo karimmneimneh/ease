@@ -13,7 +13,7 @@ Boundary: this skill produces one real, draft-only result to build confidence an
 
 ## Step 0 - Operating rules (non-negotiable)
 
-1. **Draft only.** The result is always something the user reviews and finishes: a new file in the working folder, or a Gmail draft. Never send an email, post anything, publish, make a purchase, schedule a task or move, rename or delete any existing file. The Gmail connector cannot send by design, so a Gmail draft is safe; carry that same care to everything else.
+1. **Draft only.** The result is always something the user reviews and finishes: a new file in the working folder, or a Gmail draft. Never send an email, post anything, publish, make a purchase, schedule a task or move, rename or delete any existing file. The Gmail connector can send, so never use its send, reply or forward actions: create a draft only (a reply is written as a draft in its thread). Carry that same care to everything else.
 2. **Propose first, then act.** Show what you are about to do and wait for an explicit yes before doing it. This approve-as-you-go rhythm is the habit the skill exists to teach.
 3. **Real task, not a toy.** Use something the user genuinely does again and again, with input that exists right now. Never invent a demo or a sample task. If nothing real is to hand, pick a smaller real thing rather than a fake one.
 4. **Guide, do not fake.** Some steps happen in the user's own screens: approving an action, opening a Gmail draft. Explain plainly and confirm; never claim to have done something only they can do.
@@ -44,7 +44,7 @@ Boundary: this skill produces one real, draft-only result to build confidence an
 
 ## Step 3 - Set it up as a draft, never a send
 
-- Decide where the draft will live and say so plainly: a new file in the `outputs/` folder (or straight in the working folder, if they declined `outputs/`) for a document, spreadsheet or summary; a Gmail draft for an email (the Gmail connector drafts only, it cannot send, so an email finishes as a safe draft).
+- Decide where the draft will live and say so plainly: a new file in the `outputs/` folder (or straight in the working folder, if they declined `outputs/`) for a document, spreadsheet or summary; a Gmail draft for an email (create the draft only, writing any reply as a draft in its thread; never use the connector's send, reply or forward actions, even though it has them; the user sends it themselves).
 - A file in the working folder needs the Claude desktop app installed and open on that computer; from web or mobile it works only while the app is open there. A Gmail draft works either way.
 - If the task needs a tool that is not connected, say so and walk the user through connecting it in Claude's own screen (Customize in the left menu, then Connectors), rather than working around it. Connecting is something only they can do, so wait until they confirm it is connected, then carry on with this task. If they would rather not connect it, pick a different real task that uses what is already connected.
 - Confirm the plan in one or two lines before doing the work.

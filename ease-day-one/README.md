@@ -38,7 +38,7 @@ If a different guide or skill answers instead of Day One, type **use EASE Day On
 
 ## What it never does
 
-It never sends an email, never posts anything, schedules nothing, never moves or deletes your files and never resets your setup or starts you over. Files it writes stay inside the folder you choose; an email finishes as a draft in your own Gmail that only you can send. Every change is shown to you first and only happens when you say yes, and on the rare occasion something you already have would be replaced, it keeps a dated copy of the original first.
+It never sends an email, never posts anything, schedules nothing, never moves or deletes your files and never resets your setup or starts you over. Files it writes stay inside the folder you choose; an email finishes as a draft in your own Gmail that you send yourself. Claude's Gmail connector can send email, and it asks you first by default; Day One never asks it to send, and suggests you keep that default on. Every change is shown to you first and only happens when you say yes, and on the rare occasion something you already have would be replaced, it keeps a dated copy of the original first.
 
 To remove Day One, go to Customize > Plugins and uninstall it. Your folder and your files stay exactly as they are.
 
