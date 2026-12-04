@@ -108,7 +108,7 @@ Sparring output is advisory thinking and belongs in chat, where the decision get
 
 - **Advisory, never blocking.** The user decides. A sparring partner sharpens the call, it does not veto the ship.
 - **One question at a time** when the pass needs input.
-- **Recommend one option** and say why. Add a score out of 10 only if the workspace's own rules ask for scores.
+- **Recommend one option** and say why. When the user must choose between options, ask the ask-and-score way: every option scored, unless the user's own rules on decisions say otherwise.
 - The skill's own output follows the workspace's own voice rules; it imposes no style of its own.
 - **Materiality bar applies to all three gears.** Silence is the correct output when nothing clears it.
 

@@ -1,6 +1,6 @@
 # EASE OS
 
-Sixteen skills that turn a blank folder on your computer into a self-organising, self-improving system that works the way you do. A setup skill wires it up safely (one approved step at a time), a short interview makes it yours (who you are, your goals, how you want replies and decisions, how you like things written), a sparring partner pressure-tests your decisions and a weekly review checks your effort against your goals. None of the skills are tied to a person or an industry: they run the workspace itself, so they work the same whether you work in marketing, law or research or run a bakery. Everything personal lives in your own files, which you fill in and own.
+Seventeen skills that turn a blank folder on your computer into a self-organising, self-improving system that works the way you do. A setup skill wires it up safely (one approved step at a time), a short interview makes it yours (who you are, your goals, how you want replies and decisions, how you like things written), a sparring partner pressure-tests your decisions and a weekly review checks your effort against your goals. None of the skills are tied to a person or an industry: they run the workspace itself, so they work the same whether you work in marketing, law or research or run a bakery. Everything personal lives in your own files, which you fill in and own.
 
 The name carries the four habits the kit keeps: **E**verything has a home, **A**sk before acting, **S**ave before you replace, **E**nd each session with a debrief ("audit this session").
 
@@ -26,7 +26,7 @@ One expectation to set before anything else: EASE OS is a quiet background layer
 | **consolidate-memory** | Compresses an over-long memory file without losing anything (archives, never deletes). | "tidy my memory" |
 | **orientation** | A read-only tour of what the kit can do and how to start. | "what does the EASE OS plugin do" |
 
-Where the examples say the house move, use your own project's name. One more skill, **disabled-skill-check**, runs on its own: once you have told the kit about a skill you switched off ("remember I switched off [skill]"), anything you ask that needs it gets flagged instead of improvised around. To capture a thought for later, say "add this to my inbox: [thought]"; "triage my inbox" files it.
+Where the examples say the house move, use your own project's name. Two more skills run on their own. **ask-and-score** asks the decisions Claude needs from you as one multiple-choice question, each option scored and the best first, unless you chose another way in "make it mine" (you can also say "score the options"). **disabled-skill-check**: once you have told the kit about a skill you switched off ("remember I switched off [skill]"), anything you ask that needs it gets flagged instead of improvised around. To capture a thought for later, say "add this to my inbox: [thought]"; "triage my inbox" files it.
 
 ## Install and set up
 

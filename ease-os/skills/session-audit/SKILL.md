@@ -1,21 +1,19 @@
 ---
 name: session-audit
-description: "The session close. At the end of a work session, lists everything the session left unfinished and gives each item an outcome, re-checks what the session said was done, then catches the corrections, stated preferences and locked decisions the user made in THIS conversation and proposes saving each to the right file. Use when the user says 'audit this session', 'session audit', 'what did we learn', 'save what we covered', 'end of session check', 'anything to remember from this session', 'debrief this session', 'let's debrief' (with no call notes or thread pasted) or any equivalent. Also offered at the end of a long session. Nothing is written until the user has seen it and said yes: memory entries are only ever appended as dated lines, and finishing an unfinished item changes a file only after the user approves the exact change, with a dated backup first if anything is replaced. Never sends or posts anything; never deletes or reorders anything."
+description: "The session close. At the end of a work session, lists everything the session left unfinished and gives each item an outcome, re-checks what the session said was done, then catches the corrections, stated preferences and locked decisions the user made in THIS conversation and proposes saving each to the right file. Use when the user says 'audit this session', 'session audit', 'what did we learn', 'save what we covered', 'end of session check', 'anything to remember from this session', 'debrief this session', 'let's debrief' (with no call notes or thread pasted) or any equivalent. Also offered at the end of a long session. Nothing is written until the user has seen it and said yes; memory entries are only appended and anything replaced is backed up first. Never sends, posts, deletes or reorders anything."
 ---
 
 # Session Audit
 
-**Working folder check (before any write).** EASE OS lives in the user's working folder. If a file this skill would write to is missing, first check that this chat has a working folder selected and that it is the one EASE OS was set up in (it holds `about-me/` and a root `CLAUDE.md`). If no folder is selected, or the selected one has neither, ask the user to select the folder they set this kit up in (the one holding `about-me/` and `CLAUDE.md`) before offering to create anything, so nothing is written somewhere that will not be there next chat. Only if they confirm this is the right folder does the skill's own missing-file rule apply.
+**Working folder check (before any write).** If a file this skill would write to is missing, first check that this chat's working folder is the one EASE OS was set up in (it holds `about-me/` and a root `CLAUDE.md`). If no folder is selected, or it holds neither, ask the user to select that folder before offering to create anything, so nothing is written where the next chat will not find it. The skill's own missing-file rule applies only once they confirm it is the right folder.
 
-The session close. At the close of a session, this skill reads back over the conversation, lists anything left unfinished, re-checks what the session claimed, finds the things the user taught Claude without filing them anywhere and proposes saving each one to the right place. The user approves item by item. Nothing is written until then: memory entries are only ever added, never changed, and the only change to an existing file is finishing an unfinished item the user has approved, backed up first. It never sends or posts anything.
-
-It works from the conversation. It reads no files to find signals; to confirm that an unfinished item is done or that a claim still holds, or to check a destination for duplicates and room, it may look at the file, folder or task concerned, read-only.
+The session close: it lists what is left open, re-checks what the session claimed and proposes saving what the user taught Claude, each item on the user's yes. The rules on what it reads and writes are under What this skill does not do.
 
 ---
 
 ## When to run
 
-- The user says "audit this session", "session audit", "what did we learn", "save what we covered", "end of session check", "anything to remember from this session", "debrief this session" or "let's debrief" (when no call notes or message thread is pasted; a pasted call or thread goes to correspondence-log).
+- The user says one of the phrases in the description ("debrief this session" or "let's debrief" only when no call notes or message thread is pasted; a pasted call or thread goes to correspondence-log).
 - Offered proactively after a session with substantial work, in one line: "Want me to run a quick session audit before we close?" Do not push it on a short or casual session.
 - When triggered on a short or purely conversational session, run a quick Step 0 check; if it finds nothing open and there is nothing to save, the close is one line (for example "Nothing to save and nothing left open."), not the full steps.
 

@@ -13,7 +13,7 @@ Keep this specific to the workspace and the kit, so it does not fire on unrelate
 
 ## Step 1: Explain what the kit is for
 
-Open with the version in one line, "You are on EASE OS 13.2.0", so any help request starts from the right version. Then one or two plain lines. The kit runs the workspace itself: it keeps things tidy, manages memory across sessions, sets up projects, sorts captured thoughts, fits itself to the user's goals and preferences and keeps learning them over time. It is the operating layer for a Claude workspace, not a set of one-off content tools. The name carries the four habits it keeps: Everything has a home, Ask before acting, Save before you replace, End each session with a debrief ("audit this session").
+Open with the version in one line, "You are on EASE OS 13.3.0", so any help request starts from the right version. Then one or two plain lines. The kit runs the workspace itself: it keeps things tidy, manages memory across sessions, sets up projects, sorts captured thoughts, fits itself to the user's goals and preferences and keeps learning them over time. It is the operating layer for a Claude workspace, not a set of one-off content tools. The name carries the four habits it keeps: Everything has a home, Ask before acting, Save before you replace, End each session with a debrief ("audit this session").
 
 Then set expectations in one more line: it does not do the user's work for them (it will not write their emails or build their slides; "sharpen this" only raises the bar on a piece of work they ask it to), and nothing flashy happens on day one; it runs quietly in the background and pays off more the more real work they do in Claude.
 
@@ -41,7 +41,7 @@ Present this as a simple table. Each row: the skill, what it does in one line an
 | `goals-review` | A weekly check of your effort against your goals, ending in a few decisions | "weekly review" |
 | `orientation` | This tour | "what does the EASE OS plugin do" |
 
-Under the table, add two short lines: (1) where the examples say the house move, use your own project's name; (2) one more skill, `disabled-skill-check`, runs on its own with nothing to type: if something the user asks for matches a skill they have switched off and told the kit about ("remember I switched off [skill]"), the kit says so instead of improvising around it.
+Under the table, add two short lines: (1) where the examples say the house move, use your own project's name; (2) two more skills run on their own: `ask-and-score` asks the decisions Claude needs from the user as one multiple-choice question, each option scored and the best first, unless the user chose another way in "make it mine" (they can also say "score the options"); and `disabled-skill-check`, with nothing to type: if something the user asks for matches a skill they have switched off and told the kit about ("remember I switched off [skill]"), the kit says so instead of improvising around it.
 
 If any of these skills is not present in the available list for this user, simply leave its row out rather than claiming it exists. List only what is actually installed.
 

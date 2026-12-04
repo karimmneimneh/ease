@@ -5,7 +5,7 @@ description: "Saves an unfinished session as one checkpoint file and a short res
 
 # Session Checkpoint
 
-**Working folder check (before any write).** EASE OS lives in the user's working folder. If a file this skill would write to is missing, first check that this chat has a working folder selected and that it is the one EASE OS was set up in (it holds `about-me/` and a root `CLAUDE.md`). If no folder is selected, or the selected one has neither, ask the user to select the folder they set this kit up in (the one holding `about-me/` and `CLAUDE.md`) before offering to create anything, so nothing is written somewhere that will not be there next chat. Only if they confirm this is the right folder does the skill's own missing-file rule apply.
+**Working folder check (before any write).** If a file this skill would write to is missing, first check that this chat's working folder is the one EASE OS was set up in (it holds `about-me/` and a root `CLAUDE.md`). If no folder is selected, or it holds neither, ask the user to select that folder before offering to create anything, so nothing is written where the next chat will not find it. The skill's own missing-file rule applies only once they confirm it is the right folder.
 
 Stops a session halfway and leaves behind everything a fresh chat needs to carry on, and nothing it does not: one checkpoint file, one row in the checkpoint index and one short resume prompt.
 
